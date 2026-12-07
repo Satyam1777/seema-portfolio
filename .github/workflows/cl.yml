@@ -1,19 +1,24 @@
 name: CI
 on: workflow_dispatch
+
+permissions:
+  contents: read
+  statuses: write
+  
 jobs:
   code:
     runs-on: ubuntu-latest
     steps:
       - name : Clone the code
         uses: actions/checkout@v7
-      - name: linting the code
-        uses: super-linter/super-linter@v7
         with:
           fetch-depth: 0
+      - name: linting the code
+        uses: super-linter/super-linter@v7
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Optional: Only lint changed files for faster runs
-          VALIDATE_ALL_CODEBASE: false
+          VALIDATE_ALL_CODEBASE: true
           # Explicitly enable only the languages you need
           VALIDATE_HTML: true
           VALIDATE_CSS: true
